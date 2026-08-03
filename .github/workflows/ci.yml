@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout packaging repo
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            git ca-certificates build-essential pkg-config \
+            libreadline-dev gcc-arm-none-eabi libnewlib-dev \
+            libbz2-dev liblz4-dev zlib1g-dev libbluetooth-dev \
+            libpython3-dev libssl-dev libgd-dev qtbase5-dev \
+            fakeroot dpkg-dev
+
+      - name: Resolve upstream SHA
+        id: upstream
+        run: echo "sha=$(./scripts/get_upstream_sha.sh)" >> "$GITHUB_OUTPUT"
+
+      - name: Build package
+        run: ./scripts/build_deb.sh "${{ steps.upstream.outputs.sha }}"
+
+      - name: Upload package artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: proxmark3-deb
+          path: |
+            dist/*.deb
+            dist/build-metadata.env

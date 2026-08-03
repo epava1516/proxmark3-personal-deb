@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DEFAULT_PORT="${PM3_DEFAULT_PORT:-/dev/ttyACM0}"
+DEFAULT_SYMLINK="${PM3_DEFAULT_SYMLINK:-/dev/proxmark3}"
+
+if [[ -e "${DEFAULT_SYMLINK}" ]]; then
+  exec /usr/bin/pm3 -p "${DEFAULT_SYMLINK}" "$@"
+fi
+
+if [[ -e "${DEFAULT_PORT}" ]]; then
+  exec /usr/bin/pm3 -p "${DEFAULT_PORT}" "$@"
+fi
+
+exec /usr/bin/pm3 "$@"

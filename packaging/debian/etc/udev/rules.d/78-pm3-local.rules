@@ -1,0 +1,1 @@
+SUBSYSTEM=="tty", ATTRS{idVendor}=="9ac4", ATTRS{idProduct}=="4b8f", SYMLINK+="proxmark3", GROUP="dialout", MODE="0660"
