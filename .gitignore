@@ -1,6 +1,8 @@
 work/
 dist/
 artifacts/
+state/
+systemd/user/
 *.deb
 *.build
 *.changes
